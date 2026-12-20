@@ -65,11 +65,12 @@
 | `options.*` / `logs.*` / `lab.*` / `ui.js` | 设置页、日志诊断页、实验分析页与悬浮控制台 |
 | `tests/` | 单元测试与 Playwright 无头 Chrome 端到端测试脚本 |
 
+感谢 https://github.com/dongfang281127/xuexitong_addon 本项目的灵感与基础来源
+
 更多开发说明见 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 ---
-Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>
-Co-authored-by: chatgpt-codex-connector[bot] <199175422+chatgpt-codex-connector[bot]@users.noreply.github.com>
+
 
 
 
