@@ -12,10 +12,8 @@
 ## 界面预览
 
 | 悬浮控制台 | 
-| :---: | :---: |
 | ![ADS 悬浮控制台浅色](docs/images/dashboard-light.png) |
 | 设置中心 | 
-| :---: | :---: |
 | ![ADS 设置中心黑金深色](docs/images/settings-dark.png) |
 
 ---
