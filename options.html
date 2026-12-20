@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-ads-utility="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADS · 设置</title><link rel="stylesheet" href="options.css"><link rel="stylesheet" href="theme.css"></head>
+<body><main><header><span class="eyebrow">ADS / SETTINGS</span><h1>AI Driven Studying</h1><p>连接模型，按你的习惯开始学习。</p></header>
+<nav class="settings-nav" role="tablist" aria-label="设置分类">
+  <button id="tab-api" role="tab" aria-selected="true" aria-controls="page-api">API 配置</button>
+  <button id="tab-confidence" role="tab" aria-selected="false" aria-controls="page-confidence" tabindex="-1">置信度</button>
+  <button id="tab-run" role="tab" aria-selected="false" aria-controls="page-run" tabindex="-1">运行设置</button>
+  <button id="tab-platform" role="tab" aria-selected="false" aria-controls="page-platform" tabindex="-1">学习平台设置</button>
+</nav>
+<section id="page-api" role="tabpanel" aria-labelledby="tab-api">
+  <h2>API 配置</h2><p class="section-intro">选择服务，填入密钥，即可连接。</p>
+  <label>服务预设<select id="preset"><option value="deepseek">DeepSeek 官方（支持图片）</option><option value="custom">其他 OpenAI 兼容服务</option></select></label>
+  <label for="apiKey">API Key</label><div class="key-field"><input id="apiKey" type="password" autocomplete="off" placeholder="填写密钥；留空保留原密钥" aria-describedby="keyState"><button id="toggleKey" type="button" class="secondary">显示</button></div><small id="keyState" role="status"></small>
+  <label class="check"><input id="vision" type="checkbox" aria-describedby="visionState"> 开启视觉输入（字体编码题 / 图片题）</label><small id="visionState" role="status"></small>
+  <div class="actions"><button id="save">授权并保存</button></div><p id="status" role="status"></p>
+  <details id="apiAdvanced" class="advanced">
+    <summary>高级设置 <span>模型、思考模式与手动问答</span></summary>
+    <div class="advanced-body">
+      <label>API 地址<input id="baseUrl" placeholder="https://api.deepseek.com"></label><small>可填写基础路径或完整 /chat/completions 地址。网关的 /v1 等前缀需自行填写。</small>
+      <div class="grid"><label>文字模型<input id="model" placeholder="deepseek-flash"></label><label>视觉模型<input id="visionModel" placeholder="留空则使用文字模型"></label></div>
+      <div class="grid"><label>DeepSeek 思考模式<select id="thinking"><option value="disabled">关闭（默认，更快）</option><option value="enabled">开启</option><option value="default">服务默认</option></select></label><label>请求超时（秒）<input id="timeout" type="number" min="5" max="60"></label></div>
+      <label class="check"><input id="jsonMode" type="checkbox"> 使用 JSON 输出模式（服务不支持时关闭）</label>
+      <label class="check"><input id="clearKey" type="checkbox"> 清除已保存密钥</label>
+      <p class="hint">自定义字体或图片题需要识图。DeepSeek 当前预设为 deepseek-flash；deepseek-v4-pro 不支持图片。</p>
+      <div class="actions"><button id="test" class="secondary">测试连接</button><button id="import" class="secondary">导入 JSON 配置</button><button id="export" class="secondary">导出配置（不含密钥）</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+      <article class="manual-chat"><h3>手动输入与读取回复</h3><p class="section-intro">使用已保存的 API 配置发送。</p><label>输入内容<textarea id="prompt" rows="4" placeholder="输入问题，测试模型的实际回答…"></textarea></label><button id="chat">发送</button><pre id="reply" aria-live="polite">模型回复会显示在这里。</pre></article>
+      <p class="privacy">密钥保存在本机扩展存储中。题干、选项或题目图片发送至已配置的 API。实验适配只在你预览并点击发送后上传精简 HTML 摘要；摘要不含脚本、表单输入值或链接，可见文字仍需自行检查。API 请求不携带网站 Cookie。添加实验网站时单独申请该网站权限。</p>
+    </div>
+  </details>
+</section>
+<section id="page-confidence" role="tabpanel" aria-labelledby="tab-confidence" hidden>
+  <h2>置信度</h2><p class="section-intro">答案不够确定时，由你决定如何继续。</p>
+  <label>自动选择最低置信度（0–1）<input id="minConfidence" type="number" min="0" max="1" step="0.05"></label>
+  <div class="grid"><label>确认等待时间（秒）<input id="lowConfidenceSeconds" type="number" min="5" max="600" step="1" value="30"></label><label>超时默认选择<select id="lowConfidenceDefault"><option value="yes">是：采用模型建议，继续运行</option><option value="no">否：等待手动选择，再继续</option></select></label></div>
+  <p class="hint">连续学习遇到低置信度答案时，会在 ADS 面板显示确认。选“否”后任务保持等待，手动选完点击“已选好，继续”。模型未给出有效选项时直接等待手动选择。</p><p class="section-intro">置信度是模型自评，不代表答案保证正确。</p>
+  <button id="saveConfidence">保存置信度设置</button><p id="confidenceStatus" role="status">这些设置在下一次开始运行时生效。</p>
+</section>
+<section id="page-run" role="tabpanel" aria-labelledby="tab-run" hidden>
+  <h2>运行设置</h2><p class="section-intro">选择 ADS 为你完成的学习步骤。</p>
+  <label>外观<select id="theme"><option value="light">白色 · 原有外观</option><option value="dark">黑金 · 深色外观</option><option value="auto">跟随网页 / 系统</option></select></label><p class="hint">跟随模式根据网页背景切换；扩展设置与日志页跟随系统。手动选择优先。</p>
+  <article class="stat-card"><h3>运行时间统计</h3><p id="runtimeStats">正在读取…</p><small>统计 ADS 活跃运行时间，包含答题和人工等待；停止后不计时。多个标签页按各自运行时间累计，不等于平台认定的学习时长。电脑休眠或页面失联超过 90 秒的间隔不完整计入。</small></article>
+  <label class="check"><input id="adsAutoSelect" type="checkbox" checked> 收到答案后自动选择</label><label class="check"><input id="adsContinuous" type="checkbox" checked> 连续完成视频、测验、提交与下一节</label><label class="check"><input id="adsAiFallback" type="checkbox" checked> 遇到未适配页面时启用 AI 智能兜底识别（按页面结构自动缓存）</label><label class="check"><input id="adsAnswerCache" type="checkbox"> 启用本地题库答案记忆（开启后相同题目秒答，免重复调用 API）</label>
+  <p class="hint">连续学习会自动提交已有选择和 AI 答案。开启 AI 兜底与题库记忆后，遇到新页面自动识别结构，遇到重复题目直接复用高置信度答案（不含任何课程网址或账号信息）。</p>
+  <div class="fallback-bar"><button id="clearFallbackCache" type="button" class="secondary">清空 AI 识别缓存</button><small id="fallbackCacheStatus" role="status"></small><button id="clearAnswerCache" type="button" class="secondary">清空题库记忆</button><small id="answerCacheStatus" role="status"></small></div>
+  <label>运行时自动折叠<select id="autoCollapseSeconds"><option value="0">不折叠</option><option value="5">5 秒</option><option value="20">20 秒</option><option value="60" selected>1 分钟</option><option value="180">3 分钟</option><option value="300">5 分钟</option></select></label>
+  <p class="hint">开始运行和每次点击展开后重新计时。鼠标悬停折叠框可临时展开，移开后自动收起；点击展开后使用上述延时。</p>
+  <label>异常页面停留时间<select id="pageWaitSeconds"><option value="5">5 秒</option><option value="20">20 秒</option><option value="30" selected>30 秒</option><option value="60">1 分钟</option><option value="120">2 分钟</option></select></label>
+  <p class="hint">无需处理的页面直接继续；不支持的页面停留后跳过，并记入日志。API 无有效回复时停止；低置信度的人工选择仍保持等待。</p>
+  <button id="savePreferences">保存运行设置</button><p id="preferencesStatus" role="status">这些设置在下一次开始运行时生效。</p>
+</section>
+<section id="page-platform" role="tabpanel" aria-labelledby="tab-platform" hidden>
+  <label>默认平台选择<select id="platformChoice"><option value="auto">自动识别（推荐）</option><option value="chaoxing">手动 · 学习通</option><option value="zhihuishu-ai">手动 · 智慧树新形态</option><option value="experimental">手动 · 实验平台</option></select></label><button id="savePlatformChoice">保存默认选择</button><p id="platformChoiceStatus" role="status">课程面板可单独选择当前标签页的平台。手动选择不会把未适配的网站当作已兼容。</p>
+  <div id="platform-list"><h2>学习平台设置</h2><p class="section-intro">进入平台，设置对应的学习方式。</p><div class="platform-list"><button class="secondary" data-platform="cx">学习通 <span>播放速度 ›</span></button><button class="secondary" data-platform="zhs">智慧树 <span>倍速、选学模块、页面返回与任务范围 ›</span></button></div></div>
+  <div id="platform-cx" hidden><button class="platform-back secondary">‹ 学习平台设置</button><h2>学习通</h2>
+    <label>视频播放速度<select id="cxVideoSpeed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+    <p class="hint">使用学习通现有播放器控制功能。实际生效速度由播放器决定。</p><button id="save-cx">保存学习通设置</button><p id="cxStatus" role="status"></p>
+  </div>
+  <div id="platform-zhs" hidden><button class="platform-back secondary">‹ 学习平台设置</button><h2>智慧树</h2>
+    <label>视频播放速度<select id="zhsVideoSpeed"><option value="0">保持平台默认（不干预）</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+    <label class="check"><input id="zhsAutoMaxSpeed" type="checkbox"> 自动选择播放器提供的最高倍速</label><p class="hint">开启最高倍速时优先选播放器支持的最高档位；关闭时按上方所选倍速切换（若播放器不提供该档位则选不超过目标值的最高可用档位；选“保持平台默认”时不干预播放器倍速）。</p>
+    <label>陌生页面等待后返回课程<select id="zhsUnknownReturnSeconds"><option value="5">5 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="60">1 分钟</option><option value="120">2 分钟</option></select></label>
+    <p class="hint">运行中进入未适配页面或课程目录时，后台等待后返回知识点并继续核验。连续两次跳转异常的资源保留未完成状态并跳过。</p>
+    <label class="check"><input id="zhsIncludeOptionalModules" type="checkbox"> 自动学习选学模块 / 选学知识点（默认关闭，仅学习必学模块）</label>
+    <p class="hint">关闭时自动跳过目录中标记为“选学 / 选修”的章节与知识点；开启后会按顺序一并完成。</p>
+    <label class="check"><input id="zhsIncludeOptional" type="checkbox" checked> 同时处理知识点内的选学资源</label>
+    <label>知识点目标掌握度<select id="zhsMasteryTarget"><option value="60">60%</option><option value="80">80%</option><option value="90">90%</option><option value="100">100%</option></select></label>
+    <p class="hint">外链打开后自动关闭本次新页面，回到课程核验。每个知识点最多尝试两轮练习；仍未达目标则保留未完成记录并继续。</p>
+    <button id="save-zhs">保存智慧树设置</button><p id="zhsStatus" role="status"></p>
+  </div>
+  <details class="advanced" id="experimentalSites"><summary>实验平台 <span>添加目标网站，让 ADS 自动显示</span></summary><p>填写目标网站地址并授权。以后打开该网站会自动显示 ADS，点击“实验适配”分析当前页，检查并保存规则后开始运行。</p>
+  <label>实验平台视频播放速度<select id="expVideoSpeed"><option value="1">1×（默认原速）</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+  <div class="actions" style="margin-top:8px"><button id="save-exp" type="button" class="secondary">保存实验平台倍速</button><small id="expStatus" role="status"></small></div>
+  <div class="grid"><label>目标网站<input id="siteUrl" type="url" placeholder="https://course.example.com"></label><label>显示名称（可选）<input id="siteName" maxlength="60" placeholder="我的学习平台"></label></div><button id="addSite">授权并添加网站</button><p id="siteStatus" role="status"></p><div id="siteList"></div>
+  <p class="hint">目前支持标准选择题、HTML5 视频及明确的提交/确认/下一页控件。规则按网站保存；不同页面可再次分析并更新。跨域 iframe、封闭组件、特殊播放器仍需专门适配。添加网站只显示面板，不会自动开始或自动上传页面。</p></details>
+</section>
+<footer>DeepSeek 预设核对日期：2026-10-24 · <a href="https://api-docs.deepseek.com/guides/vision/" target="_blank" rel="noreferrer">官方接口文档</a><span class="settings-version">RC1.3.0</span></footer></main><script src="ai-core.js"></script><script src="theme.js"></script><script src="options.js"></script></body></html>

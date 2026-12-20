@@ -1,0 +1,10 @@
+{
+  "baseUrl": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "visionModel": "deepseek-flash",
+  "vision": true,
+  "jsonMode": true,
+  "thinking": "disabled",
+  "timeout": 25,
+  "apiKey": ""
+}

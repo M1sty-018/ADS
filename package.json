@@ -1,0 +1,16 @@
+{
+  "name": "ads",
+  "author": "M1sty",
+  "version": "5.8.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/background.test.cjs tests/platforms.test.cjs tests/video-quiz-state.test.cjs tests/input-state.test.cjs tests/rc12.test.cjs tests/ai-fallback.test.cjs",
+    "test:browser": "node tests/serve.cjs",
+    "test:flow": "node --test tests/flow-browser.test.cjs",
+    "test:zhihuishu": "node --test tests/zhihuishu-browser.test.cjs",
+    "test:settings": "node --test tests/settings-browser.test.cjs",
+    "test:experimental": "node --test tests/experimental-browser.test.cjs",
+    "test:fallback": "node --test tests/ai-fallback-browser.test.cjs",
+    "test:hotfix": "node --test tests/rc12-hotfix-browser.test.cjs"
+  }
+}

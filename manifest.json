@@ -1,0 +1,98 @@
+{
+  "manifest_version": 3,
+  "name": "ADS 学习助手",
+  "author": "M1sty",
+  "version": "5.8.0",
+  "version_name": "RC1.3.0",
+  "minimum_chrome_version": "114",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "description": "ADS 多平台学习助手：学习通与智慧树新形态课程，OpenAI 兼容 API / DeepSeek 答题、资源学习、外链返回与连续任务。",
+  "icons": {
+    "16": "icons/stack-of-books.png",
+    "48": "icons/stack-of-books.png",
+    "128": "icons/stack-of-books.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.chaoxing.com/*",
+        "*://*.erya100.com/*",
+        "*://*.xuexitong.com/*"
+      ],
+      "js": [
+        "core/platform-catalog.js",
+        "core/platform-registry.js",
+        "core/questions.js",
+        "platforms/chaoxing/video-quiz.js",
+        "platforms/chaoxing/questions.js",
+        "platforms/chaoxing/flow.js",
+        "platforms/chaoxing/register.js",
+        "question-adapter.js",
+        "xlsx.full.min.js",
+        "utils.js",
+        "pagination.js",
+        "ui.js",
+        "scraper.js",
+        "platforms/chaoxing/video.js",
+        "platforms/chaoxing/document.js",
+        "platforms/chaoxing/legacy.js",
+        "theme.js",
+        "main.js",
+        "course-flow.js",
+        "ai-runner.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": true,
+      "css": [
+        "ai-controls.css",
+        "theme.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://ai-smart-course-student-pro.zhihuishu.com/*",
+        "https://studentexamcomh5.zhihuishu.com/*"
+      ],
+      "js": [
+        "core/platform-catalog.js",
+        "core/platform-registry.js",
+        "core/questions.js",
+        "platforms/zhihuishu/questions.js",
+        "platforms/zhihuishu/flow.js",
+        "platforms/zhihuishu/register.js",
+        "question-adapter.js",
+        "xlsx.full.min.js",
+        "utils.js",
+        "pagination.js",
+        "ui.js",
+        "scraper.js",
+        "theme.js",
+        "main.js",
+        "course-flow.js",
+        "ai-runner.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": false,
+      "css": [
+        "ai-controls.css",
+        "theme.css"
+      ]
+    }
+  ],
+  "optional_permissions": [
+    "scripting"
+  ]
+}

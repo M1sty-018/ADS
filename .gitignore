@@ -1,0 +1,23 @@
+# Dependencies & OS noise
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Local secrets & private API configs (never commit real keys!)
+.env
+.env.*
+deepseek-config.json
+*.local.json
+*secret*
+
+# Build & release archives
+dist/
+*.zip
+*.crx
+*.pem
+
+# Generated local test artifacts
+tests/*.png
+tests/browser-test-report.json
