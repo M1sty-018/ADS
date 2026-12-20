@@ -1,6 +1,6 @@
 # ADS 学习助手 · RC1.3.0
 
->> Vibe Coding Change the world <<
+ >> Vibe Coding Change the world <<
 
 > **AI Driven Studying** — 面向新形态在线课程，且可自适应多平台的学习助手。
 
