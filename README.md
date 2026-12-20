@@ -68,6 +68,8 @@
 更多开发说明见 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 ---
+Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>
+Co-authored-by: chatgpt-codex-connector[bot] <199175422+chatgpt-codex-connector[bot]@users.noreply.github.com>
 
 
 
