@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>测验页面离线测试</title><style>
+@font-face{font-family:'font-cxsecret';src:url('data:application/font-ttf;charset=utf-8;base64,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AAAAAAAOAC8DTwABAAAAAAAQABIAbgABAAAAAAARAAYAYgADAAEECQAAAIIEswADAAEECQABADIFNQADAAEECQACAA4OTQADAAEECQADAE4FZwADAAEECQAEADIFNQADAAEECQAFAGwFtQADAAEECQAGACwFfQADAAEECQAHAMAGIQADAAEECQAIADQJ+wADAAEECQAJAboG4QADAAEECQAKAQoImwADAAEECQALADQJpQADAAEECQANBHQJ2QADAAEECQAOAF4LhQADAAEECQAQACQFNQADAAEECQARAAwFnQADAAEIBAABAAgOWwADAAEIBAACAA4OTQADAAEIBAAEABwOWwADAAEIBAAQAA4OWwADAAEIBAARAAwFnUNvcHlyaWdodCA/MjAxNCBBZG9iZSBTeXN0ZW1zIEluY29ycG9yYXRlZC4gQWxsIFJpZ2h0cyBSZXNlcnZlZC5SZWd1bGFyMS4wMDA7QURCRTtTb3VyY2VIYW5TYW5zQ04tTm9ybWFsO0FET0JFU291cmNlIEhhbiBTYW5zIENOIE5vcm1hbFZlcnNpb24gMS4wMDA7UFMgMTtob3Rjb252IDEuMC43ODttYWtlb3RmLmxpYjIuNS42MTkzMFNvdXJjZSBpcyBhIHRyYWRlbWFyayBvZiBBZG9iZSBTeXN0ZW1zIEluY29ycG9yYXRlZCBpbiB0aGUgVW5pdGVkIFN0YXRlcyBhbmQvb3Igb3RoZXIgY291bnRyaWVzLlJ5b2tvIE5JU0hJWlVLQSAoa2FuYSAmIGlkZW9ncmFwaHMpOyBQYXVsIEQuIEh1bnQgKExhdGluLCBHcmVlayAmIEN5cmlsbGljKTsgV2VubG9uZyBaSEFORyAoYm9wb21vZm8pOyBTYW5kb2xsIENvbW11bmljYXRpb24sIFNvby15b3VuZyBKQU5HICYgSm9vLXllb24gS0FORyAoaGFuZ3VsIGVsZW1lbnRzLCBsZXR0ZXJzICYgc3lsbGFibGVzKURyLiBLZW4gTHVuZGUgKHByb2plY3QgYXJjaGl0ZWN0LCBnbHlwaCBzZXQgZGVmaW5pdGlvbiAmIG92ZXJhbGwgcHJvZHVjdGlvbik7IE1hc2F0YWthIEhBVFRPUkkgKHByb2R1Y3Rpb24gJiBpZGVvZ3JhcGggZWxlbWVudHMpaHR0cDovL3d3dy5hZG9iZS5jb20vdHlwZS9Db3B5cmlnaHQgPzIwMTQgQWRvYmUgU3lzdGVtcyBJbmNvcnBvcmF0ZWQgIExpY2Vuc2VkIHVuZGVyIHRoZSBBcGFjaGUgTGljZW5zZSwgVmVyc2lvbiAyLjAgKHRoZSAiTGljZW5zZSIpOyB5b3UgbWF5IG5vdCB1c2UgdGhpcyBmaWxlIGV4Y2VwdCBpbiBjb21wbGlhbmNlIHdpdGggdGhlIExpY2Vuc2UuIFlvdSBtYXkgb2J0YWluIGEgY29weSBvZiB0aGUgTGljZW5zZSBhdCBodHRwOi8vd3d3LmFwYWNoZS5vcmcvbGljZW5zZXMvTElDRU5TRS0yLjAuaHRtbCAgVW5sZXNzIHJlcXVpcmVkIGJ5IGFwcGxpY2FibGUgbGF3IG9yIGFncmVlZCB0byBpbiB3cml0aW5nLCBzb2Z0d2FyZSBkaXN0cmlidXRlZCB1bmRlciB0aGUgTGljZW5zZSBpcyBkaXN0cmlidXRlZCBvbiBhbiAiQVMgSVMiIEJBU0lTLCBXSVRIT1VUIFdBUlJBTlRJRVMgT1IgQ09ORElUSU9OUyBPRiBBTlkgS0lORCwgZWl0aGVyIGV4cHJlc3Mgb3IgaW1wbGllZC4gU2VlIHRoZSBMaWNlbnNlIGZvciB0aGUgc3BlY2lmaWMgbGFuZ3VhZ2UgZ292ZXJuaW5nIHBlcm1pc3Npb25zIGFuZCBsaW1pdGF0aW9ucyB1bmRlciB0aGUgTGljZW5zZS4gIABDAG8AcAB5AHIAaQBnAGgAdAAgAKkAIAAyADAAMQA0ACAAQQBkAG8AYgBlACAAUwB5AHMAdABlAG0AcwAgAEkAbgBjAG8AcgBwAG8AcgBhAHQAZQBkAC4AIABBAGwAbAAgAFIAaQBnAGgAdABzACAAUgBlAHMAZQByAHYAZQBkAC4AUwBvAHUAcgBjAGUAIABIAGEAbgAgAFMAYQBuAHMAIABDAE4AIABOAG8AcgBtAGEAbAAxAC4AMAAwADAAOwBBAEQAQgBFADsAUwBvAHUAcgBjAGUASABhAG4AUwBhAG4AcwBDAE4ALQBOAG8AcgBtAGEAbAA7AEEARABPAEIARQBWAGUAcgBzAGkAbwBuACAAMQAuADAAMAAwADsAUABTACAAMQA7AGgAbwB0AGMAbwBuAHYAIAAxAC4AMAAuADcAOAA7AG0AYQBrAGUAbwB0AGYALgBsAGkAYgAyAC4ANQAuADYAMQA5ADMAMABTAG8AdQByAGMAZQAgAGkAcwAgAGEAIAB0AHIAYQBkAGUAbQBhAHIAawAgAG8AZgAgAEEAZABvAGIAZQAgAFMAeQBzAHQAZQBtAHMAIABJAG4AYwBvAHIAcABvAHIAYQB0AGUAZAAgAGkAbgAgAHQAaABlACAAVQBuAGkAdABlAGQAIABTAHQAYQB0AGUAcwAgAGEAbgBkAC8AbwByACAAbwB0AGgAZQByACAAYwBvAHUAbgB0AHIAaQBlAHMALgBSAHkAbwBrAG8AIABOAEkAUwBIAEkAWgBVAEsAQQAgiX9YWm28W1AAIAAoAGsAYQBuAGEAIAAmACAAaQBkAGUAbwBnAHIAYQBwAGgAcwApADsAIABQAGEAdQBsACAARAAuACAASAB1AG4AdAAgACgATABhAHQAaQBuACwAIABHAHIAZQBlAGsAIAAmACAAQwB5AHIAaQBsAGwAaQBjACkAOwAgAFcAZQBuAGwAbwBuAGcAIABaAEgAQQBOAEcAIF8gZYefmQAgACgAYgBvAHAAbwBtAG8AZgBvACkAOwAgAFMAYQBuAGQAbwBsAGwAIABDAG8AbQBtAHUAbgBpAGMAYQB0AGkAbwBuACDAsLPMzuS7pLLIzwDHdMFYACwAIABTAG8AbwAtAHkAbwB1AG4AZwAgAEoAQQBOAEcAIMelwhjGAQAgACYAIABKAG8AbwAtAHkAZQBvAG4AIABLAEEATgBHACCsFcj8xfAAIAAoAGgAYQBuAGcAdQBsACAAZQBsAGUAbQBlAG4AdABzACwAIABsAGUAdAB0AGUAcgBzACAAJgAgAHMAeQBsAGwAYQBiAGwAZQBzACkARAByAC4AIABLAGUAbgAgAEwAdQBuAGQAZQAgACgAcAByAG8AagBlAGMAdAAgAGEAcgBjAGgAaQB0AGUAYwB0ACwAIABnAGwAeQBwAGgAIABzAGUAdAAgAGQAZQBmAGkAbgBpAHQAaQBvAG4AIAAmACAAbwB2AGUAcgBhAGwAbAAgAHAAcgBvAGQAdQBjAHQAaQBvAG4AKQA7ACAATQBhAHMAYQB0AGEAawBhACAASABBAFQAVABPAFIASQAgZw2Q6GtjjLQAIAAoAHAAcgBvAGQAdQBjAHQAaQBvAG4AIAAmACAAaQBkAGUAbwBnAHIAYQBwAGgAIABlAGwAZQBtAGUAbgB0AHMAKQBoAHQAdABwADoALwAvAHcAdwB3AC4AYQBkAG8AYgBlAC4AYwBvAG0ALwB0AHkAcABlAC8AQwBvAHAAeQByAGkAZwBoAHQAIACpACAAMgAwADEANAAgAEEAZABvAGIAZQAgAFMAeQBzAHQAZQBtAHMAIABJAG4AYwBvAHIAcABvAHIAYQB0AGUAZAANAAoATABpAGMAZQBuAHMAZQBkACAAdQBuAGQAZQByACAAdABoAGUAIABBAHAAYQBjAGgAZQAgAEwAaQBjAGUAbgBzAGUALAAgAFYAZQByAHMAaQBvAG4AIAAyAC4AMAAgACgAdABoAGUAIAAiAEwAaQBjAGUAbgBzAGUAIgApADsAIAB5AG8AdQAgAG0AYQB5ACAAbgBvAHQAIAB1AHMAZQAgAHQAaABpAHMAIABmAGkAbABlACAAZQB4AGMAZQBwAHQAIABpAG4AIABjAG8AbQBwAGwAaQBhAG4AYwBlACAAdwBpAHQAaAAgAHQAaABlACAATABpAGMAZQBuAHMAZQAuACAAWQBvAHUAIABtAGEAeQAgAG8AYgB0AGEAaQBuACAAYQAgAGMAbwBwAHkAIABvAGYAIAB0AGgAZQAgAEwAaQBjAGUAbgBzAGUAIABhAHQAIABoAHQAdABwADoALwAvAHcAdwB3AC4AYQBwAGEAYwBoAGUALgBvAHIAZwAvAGwAaQBjAGUAbgBzAGUAcwAvAEwASQBDAEUATgBTAEUALQAyAC4AMAAuAGgAdABtAGwADQAKAFUAbgBsAGUAcwBzACAAcgBlAHEAdQBpAHIAZQBkACAAYgB5ACAAYQBwAHAAbABpAGMAYQBiAGwAZQAgAGwAYQB3ACAAbwByACAAYQBnAHIAZQBlAGQAIAB0AG8AIABpAG4AIAB3AHIAaQB0AGkAbgBnACwAIABzAG8AZgB0AHcAYQByAGUAIABkAGkAcwB0AHIAaQBiAHUAdABlAGQAIAB1AG4AZABlAHIAIAB0AGgAZQAgAEwAaQBjAGUAbgBzAGUAIABpAHMAIABkAGkAcwB0AHIAaQBiAHUAdABlAGQAIABvAG4AIABhAG4AIAAiAEEAUwAgAEkAUwAiACAAQgBBAFMASQBTACwAIABXAEkAVABIAE8AVQBUACAAVwBBAFIAUgBBAE4AVABJAEUAUwAgAE8AUgAgAEMATwBOAEQASQBUAEkATwBOAFMAIABPAEYAIABBAE4AWQAgAEsASQBOAEQALAAgAGUAaQB0AGgAZQByACAAZQB4AHAAcgBlAHMAcwAgAG8AcgAgAGkAbQBwAGwAaQBlAGQALgAgAFMAZQBlACAAdABoAGUAIABMAGkAYwBlAG4AcwBlACAAZgBvAHIAIAB0AGgAZQAgAHMAcABlAGMAaQBmAGkAYwAgAGwAYQBuAGcAdQBhAGcAZQAgAGcAbwB2AGUAcgBuAGkAbgBnACAAcABlAHIAbQBpAHMAcwBpAG8AbgBzACAAYQBuAGQAIABsAGkAbQBpAHQAYQB0AGkAbwBuAHMAIAB1AG4AZABlAHIAIAB0AGgAZQAgAEwAaQBjAGUAbgBzAGUALgANAAoAUgBlAGcAdQBsAGEAcmAdbpCe0U9TACAAQwBOACAATgBvAHIAbQBhAGwAAAAAAwAAAAAAAP+DADIAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAACABEAAQAFgAEaWNmYmljZnRpZGVvcm9tbgAGREZMVABiY3lybABoZ3JlawBoaGFuaQBia2FuYQBibGF0bgBoAAQAFgAEaWNmYmljZnRpZGVvcm9tbgAGREZMVAAyY3lybAA4Z3JlawA4aGFuaQAya2FuYQAybGF0bgA4ABgAAAAAAB4AAAAAACQAAAAAACoAAAAAAAIABAAwADQAOAA8AAMABAAkACgALAAwAAIABAAoACwAJAAwAAMABAAcACAAGAAkAAH/uAABA0AAAf+IAAEAAAABADAAAQO4AAEAeAABAAADcADbAdoDYgHqA2IB6wNpAewDYgHuAosB7wOBAfIDYQH0A2gB9QNaAfYD0gH5A2IB+gNhAfsDYQH8A2EB/QNhAf4DYQH/A2ECAANhAgEDYQICA2ECAwNhAgQDYQIFA2ECCgMBAg8DAQK1A1ECtgNYArcDWAK4A1ECuQNRAroDWAK7A1ECvANYAr0DWAK+A1gCvwNRAsADWALBA1gCwgNRAsMDUQLEA1gCxQNRAsYDWALHA1gCyANYBJwFZASdBWQHGALoBxkCjgcaA1wHGwNiB70DXAe/A1wHwAKeB8IDoQfDA6EHxANcB8oC+AfLA2IHzAL6B80DYgfPA2IH0ANiB9EDYgfUAvgH1QNiB9YC+gfXAo4H2AKOB9kC+QfaA2IH3ANiB90DYgfeA2IH3wMhB+ADggfhA4IH4gOCB+MDegfkAwgH5QKgB+YDCAfnAwIH6QOoB+oDoQfrA6gH7AOoB+0DqAfuA6EH7wOoB/ADqAfxAyYH8gNOB/MDXAf1A1wH9gNiB/gDBgf5AwYH+gKeB/sDAgf8AqEH/QMCB/4C+Af/A2IIAAL6CAEDYggDA2IIBAL4CAUDYggGAvoIBwNiCAkDYggLA2gIDAMCCA0C+AgOAwIIEAMGCBEDYggTAvwIFQNiCBYDdQgXA2IIGANiCBwC+QghAvgIIgKeCCMDYggkA2IIJQMCCCYDYggoAyYIKQMmCEkC+XQrA1p0LQNidDcDYnQ4A2J0OQNodDoDYnQ7A2J0PANcdD0DYnQ+A2J0PwNidEADYnRIA2J0SQNidEoDYnRLA2J0TANidE0DYnROA2J0TwNidFADYnRRA1x0UgNidFMDYnRUA2J0VQNidFYDYnRXA2J0WAMOdFkDYnRaA2J0WwNidFwDXHRdA2J0XgNidF8DYnRgA2J0YQNidGgDAnRpA3x0agMCdGsDfHRsAwJ0bQOIdG4Ci3RvA4J0cAN8dHEDAXRyA4J0cwN8dHQDCXR1Awl0dgMCdHcClXR4ApV0eQMIdHoDAnR7A0l0fAL8dH0DAnR+AwJ0fwMCdIACjHSBAwJ0+QNfdPoDYXT+A1t0/wNbdQYDWHUHAwF1CAL6dQkDAXUKAwF1CwL6dQwC+nUNAwF1DgL6dQ8DAXUQAwF1jANcd1sFZHdcB1h3ZP+Id2X/iHdn/4h3aP+I') format('truetype');} .font-cxsecret, .font-cxsecret p, .font-cxsecret div, .font-cxsecret i,.font-cxsecret em, .font-cxsecret b, .font-cxsecret strong, .font-cxsecret a,.font-cxsecret font, .font-cxsecret span, .font-cxsecret pre, .font-cxsecret code{ font-family: 'font-cxsecret' !important; }
+
+body{font:16px/1.7 Microsoft YaHei,sans-serif;max-width:1100px;margin:30px auto;padding:0 25px;color:#25324b;background:#f5f7fc}header,.singleQuesId,section{background:white;border:1px solid #dde3ef;border-radius:10px;padding:20px;margin:20px 0}li{list-style:none;padding:8px;cursor:pointer;border-radius:6px}li:hover{background:#f0f3ff}.num_option,.num_option_dx{display:inline-block;border:1px solid #a6b3ca;padding:0 9px;margin-right:12px;border-radius:5px}.check_answer,.check_answer_dx{color:white;background:#4056b5}a{color:inherit}label.fl{display:inline}pre{white-space:pre-wrap;font-size:14px}img{max-width:100%}</style></head><body><header><h1>测验 DOM 适配验证</h1><p>来自当前 Chrome 页面导出的题目结构。以下为本地模拟测试，不连接学习通或真实大模型。</p><h2 id="summary">测试中…</h2><pre id="test-results"></pre></header><section><h2>自定义字体渲染结果</h2><img id="glyph-preview" alt="模型收到的题目图片"></section><div class="ZyBottom ans-cc" id="ZyBottom">
+							<!--单选题开始-->
+							
+																								<h3 class="newTestType">一. 单选题（共1题）</h3>
+									
+										
+																																							<div class="singleQuesId" id="question405761146" data="405761146">
+									<div class="TiMu newTiMu" data="0">
+										<div class="Zy_TItle clearfix">
+											<i class="fl" tabindex="0" role="option">1</i>
+											<div class="clearfix font-cxsecret fontLabel" style="line-height: 1.5; font-size: 14px;padding-right:15px;" tabindex="0" role="option">
+												<span class="newZy_TItle">【单选题】</span>1949坋，毛坍东与朱德发布（），命令全军“奋勇前进，汸决、干净、坈坌全部消坆一切敢坉抵抗的国民党反动派”。											</div>
+										</div>
+																															<div class="clearfix">
+    <ul class="Zy_ulTop w-top fl" tabindex="-1" >
+                
+                                    <li class="font-cxsecret before-after" qid="405761146" qtype="0" tabindex="0" role="radio" aria-label="A 《汸坒坓坖，坕勇坘坔》选择">
+                <label class="fl before">
+                    <span class="num_option choice405761146 " tabindex="-1" name="answer405761146" data="A">A</span>
+                </label>
+                <a tabindex="-1" class="fl after">《汸坒坓坖，坕勇坘坔》</a>
+                <div class="clear"></div>
+            </li>
+        
+                                    <li class="font-cxsecret before-after" qid="405761146" qtype="0" tabindex="0" role="radio" aria-label="B 《坥坧坢坙坣命壢》选择">
+                <label class="fl before">
+                    <span class="num_option choice405761146 " tabindex="-1" name="answer405761146" data="B">B</span>
+                </label>
+                <a tabindex="-1" class="fl after">《坥坧坢坙坣命壢》</a>
+                <div class="clear"></div>
+            </li>
+        
+                                    <li class="font-cxsecret before-after" qid="405761146" qtype="0" tabindex="0" role="radio" aria-label="C 《岼坩坙坭坬反坮坫》选择">
+                <label class="fl before">
+                    <span class="num_option choice405761146 " tabindex="-1" name="answer405761146" data="C">C</span>
+                </label>
+                <a tabindex="-1" class="fl after">《岼坩坙坭坬反坮坫》</a>
+                <div class="clear"></div>
+            </li>
+        
+                                    <li class="font-cxsecret before-after" qid="405761146" qtype="0" tabindex="0" role="radio" aria-label="D 《坯坢坙坱坰的坲壢》选择">
+                <label class="fl before">
+                    <span class="num_option choice405761146 " tabindex="-1" name="answer405761146" data="D">D</span>
+                </label>
+                <a tabindex="-1" class="fl after">《坯坢坙坱坰的坲壢》</a>
+                <div class="clear"></div>
+            </li>
+            </ul>
+
+    <input type="hidden" name="answer405761146" id="answer405761146">
+    <input type="hidden" id="answertype405761146" name="answertype405761146">
+</div>
+<!--新的答案开始-->
+<!--新的答案结束-->																			</div>
+									</div>
+																																									<h3 class="newTestType">二. 多选题（共1题）</h3>
+									
+										
+																																							<div class="singleQuesId" id="question405761147" data="405761147">
+									<div class="TiMu newTiMu" data="1">
+										<div class="Zy_TItle clearfix">
+											<i class="fl" tabindex="0" role="option">2</i>
+											<div class="clearfix font-cxsecret fontLabel" style="line-height: 1.5; font-size: 14px;padding-right:15px;" tabindex="0" role="option">
+												<span class="newZy_TItle">【多选题】</span>坸国坹民经过22年的艰坴奋斗，成功坶翻坺压在坸国坹民头上的（）坳座大山。											</div>
+										</div>
+																															<div class="clearfix">
+    <ul class="Zy_ulTop w-top fl" style="padding-left:10px;" tabindex="-1" >
+                                                    <li tabindex="0" role="checkbox" class="before-after-checkbox" qid="405761147" qtype="1" aria-label="A 帝国主义选择">
+                <label class="fl before">
+                    <span class="num_option_dx choice405761147 " tabindex="-1" name="answercheck405761147" data="A">A</span>
+                </label>
+                <a tabindex="-1" class="fl after">帝国主义</a>
+                <div class="clear"></div>
+            </li>
+                                            <li tabindex="0" role="checkbox" class="before-after-checkbox" qid="405761147" qtype="1" aria-label="B 封建主义选择">
+                <label class="fl before">
+                    <span class="num_option_dx choice405761147 " tabindex="-1" name="answercheck405761147" data="B">B</span>
+                </label>
+                <a tabindex="-1" class="fl after">封建主义</a>
+                <div class="clear"></div>
+            </li>
+                                            <li tabindex="0" role="checkbox" class="before-after-checkbox" qid="405761147" qtype="1" aria-label="C 资本主义选择">
+                <label class="fl before">
+                    <span class="num_option_dx choice405761147 " tabindex="-1" name="answercheck405761147" data="C">C</span>
+                </label>
+                <a tabindex="-1" class="fl after">资本主义</a>
+                <div class="clear"></div>
+            </li>
+                                            <li tabindex="0" role="checkbox" class="before-after-checkbox" qid="405761147" qtype="1" aria-label="D 官僚资本主义选择">
+                <label class="fl before">
+                    <span class="num_option_dx choice405761147 " tabindex="-1" name="answercheck405761147" data="D">D</span>
+                </label>
+                <a tabindex="-1" class="fl after">官僚资本主义</a>
+                <div class="clear"></div>
+            </li>
+            </ul>
+    <input type="hidden" name="answer405761147" id="answer405761147">
+    <input type="hidden" id="answertype405761147" name="answertype405761147" qid="405761147">
+</div>
+<!--新的答案开始-->
+<!--新的答案结束-->																			</div>
+									</div>
+																																									<h3 class="newTestType">三. 判断题（共1题）</h3>
+									
+										
+																																							<div class="singleQuesId" id="question405761148" data="405761148">
+									<div class="TiMu newTiMu" data="3">
+										<div class="Zy_TItle clearfix">
+											<i class="fl" tabindex="0" role="option">3</i>
+											<div class="clearfix font-cxsecret fontLabel" style="line-height: 1.5; font-size: 14px;padding-right:15px;" tabindex="0" role="option">
+												<span class="newZy_TItle">【判断题】</span>人坭解坻坰从1948坋9月坽1949坋1月，取坼了辽沈、淮海、平津三大战役的伟大胜利。											</div>
+										</div>
+																															<div class="clearfix">
+    <div class="Py_tk">
+        <ul class="Zy_ulTop w-top fl">
+            <li class="font-cxsecret before-after" qid="405761148" qtype="3" tabindex="0" role="radio" aria-label="对选择">
+                <label class="fl before">
+                    <span class="num_option choice405761148 " tabindex="-1" name="answer405761148" data="true">A</span>
+                </label>
+                <a tabindex="-1" class="fl after">对</a>
+                <div class="clear"></div>
+            </li>
+            <li class="font-cxsecret before-after" qid="405761148" qtype="3" tabindex="0" role="radio" aria-label="错选择">
+                <label class="fl before">
+                    <span class="num_option choice405761148 " tabindex="-1" name="answer405761148" data="false">B</span>
+                </label>
+                <a tabindex="-1" class="fl after">错</a>
+                <div class="clear"></div>
+            </li>
+        </ul>
+    </div>
+    <input type="hidden" id="answer405761148" name="answer405761148">
+    <input type="hidden" id="answertype405761148" name="answertype405761148">
+</div>
+<!--新的答案开始-->
+<!--新的答案结束-->																			</div>
+									</div>
+																															<input type="hidden" id="answerwqbid" name="answerwqbid">
+						</div><script src="/core/platform-catalog.js"></script><script src="/core/platform-registry.js"></script><script src="/core/questions.js"></script><script src="/platforms/chaoxing/video-quiz.js"></script><script src="/platforms/chaoxing/questions.js"></script><script src="/platforms/chaoxing/flow.js"></script><script src="/platforms/chaoxing/register.js"></script><script src="/question-adapter.js"></script><script src="/scraper.js"></script><script src="/ai-core.js"></script><script src="/tests/browser-tests.js"></script></body></html>
