@@ -11,8 +11,7 @@
 
 ## 界面预览
 
-| ![ADS 悬浮控制台浅色](docs/images/dashboard-light.png) |
-| ![ADS 设置中心黑金深色](docs/images/settings-dark.png) |
+ ![ADS 悬浮控制台浅色](docs/images/dashboard-light.png) 
 
 ---
 
